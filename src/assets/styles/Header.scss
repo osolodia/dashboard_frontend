@@ -1,0 +1,42 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 56px;
+  padding: 0 24px;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+
+  position: relative; /* ВАЖНО */
+}
+
+
+/* Левая часть */
+.logo {
+  height: 28px;
+  opacity: 0.85;
+}
+
+/* Заголовок */
+.title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #111827;
+}
+
+/* Правая часть */
+.right {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.user-name {
+  font-weight: 500;
+}
