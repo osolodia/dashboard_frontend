@@ -1,10 +1,5 @@
 <script setup lang="ts">
-interface Payment {
-  name: string
-  procent: number
-  price: number
-}
-
+import type { Payment } from "../../types/Payment"
 defineProps<{ payments: Payment[] }>()
 
 const formatPrice = (price: number) => {
@@ -19,19 +14,19 @@ const formatPrice = (price: number) => {
       :key="index"
       class="payment-card"
     >
-      <div class="payment-name">{{ item.name }}</div>
+      <div class="payment-name">{{ item.src }}</div>
 
       <div class="payment-procent-wrapper">
-        <div class="payment-procent">{{ item.procent }}%</div>
+        <div class="payment-procent">{{ item.percent }}%</div>
         <div class="payment-bar">
           <div
             class="payment-bar-fill"
-            :style="{ width: item.procent + '%' }"
+            :style="{ width: item.percent + '%' }"
           ></div>
         </div>
       </div>
 
-      <div class="payment-price">{{ formatPrice(item.price) }} ₽</div>
+      <div class="payment-price">{{ formatPrice(item.total_sum) }} ₽</div>
     </div>
   </div>
 </template>

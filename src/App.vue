@@ -6,7 +6,7 @@ const { user, loading, error } = useUser();
 
 onMounted(async () => {
   // Передаём логин текущего пользователя (можно получить из localStorage или заголовка)
-  await loadUser("admin");
+  await loadUser("ivanov");
 });
 </script>
 

@@ -1,44 +1,28 @@
 <script setup lang="ts">
+  import type {Payment} from "../types/Payment.ts"
   import Header from "../components/layout/Header.vue"
   import Payments from "../components/dashboard/Payments.vue"
-  import { useUser } from "../composables/useHeaderUser";
+  import { useUser } from "../composables/useHeaderUser"
 
-  import { computed } from "vue";
+  import { getPayment } from "../api/payments"
+
+  import { ref, onMounted, computed } from "vue";
   
   const title = "Главная"
   const { user } = useUser();
 
-  const paymentData = [
-    {
-      name: "Оплата на сайте телефоном",
-      procent: 15,
-      price: 12000
-    },
-    {
-      name: "Оплата на сайте с компьютера",
-      procent: 39,
-      price: 74100
-    },
-    {
-      name: "Оплата через приложение",
-      procent: 48,
-      price: 55600
-    },
-    {
-      name: "Оплата через банкомат",
-      procent: 8,
-      price: 15000
-    },
-    {
-      name: "Оплата наличными в офисе",
-      procent: 5,
-      price: 8000
-    }
-  ]
+  const paymentData = ref<Payment[]>([]);
     // Флаг, который говорит, является ли пользователь админом
   const isAdmin = computed(() => {
     return user.value?.role?.name?.toLowerCase() === "admin";
   });
+  onMounted(async () => {
+  try {
+    paymentData.value = await getPayment();
+  } catch (e) {
+    console.error(e);
+  }
+});
 </script>
 
 <template>

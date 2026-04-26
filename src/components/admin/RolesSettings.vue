@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted,  watch } from "vue";
+
+import { ref,  watch } from "vue";
 import type { User } from '../../types/User'
-import { updateUsersRoles } from '@/api/rolesSettings'
+import { updateUsersRoles } from "../../api/rolesSettings";
 
 const props = defineProps<{
   users: User[],
@@ -10,12 +11,6 @@ const props = defineProps<{
 }>();
 
 const selectedUsers = ref<string[]>([]);
-
-onMounted(() => {
-  selectedUsers.value = props.users
-    .filter(user => user.role.name === "admin")
-    .map(user => user.login_ad);
-});
 
 // обработчик кнопки
 const saveRoles = async () => {
@@ -35,8 +30,20 @@ const saveRoles = async () => {
     console.error("Ошибка при обновлении ролей:", error);
     alert("Ошибка при сохранении ролей");
   }
-  window.location.reload();
+  // window.location.reload();
+};
 
+// функция переключения роли при клике на чекбокс
+const toggleRole = (user: User) => {
+  if (user.role.name === "admin") {
+    user.role.name = "user";
+    selectedUsers.value = selectedUsers.value.filter(l => l !== user.login_ad);
+  } else {
+    user.role.name = "admin";
+    if (!selectedUsers.value.includes(user.login_ad)) {
+      selectedUsers.value.push(user.login_ad);
+    }
+  }
 };
 
 watch(
@@ -60,6 +67,7 @@ watch(
           type="checkbox"
           :value="user.login_ad"
           v-model="selectedUsers"
+          @change="toggleRole(user)"
         />
         {{ user.fio_1c }} ({{ user.login_ad }}) - {{ user.role.name }}
       </label>
