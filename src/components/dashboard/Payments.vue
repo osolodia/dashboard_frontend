@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Payment } from "../../types/Payment"
-defineProps<{ payments: Payment[] }>()
+defineProps<{ payments?: Payment[] }>()
 
 const formatPrice = (price: number) => {
   return price.toLocaleString('ru-RU')

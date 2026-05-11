@@ -1,6 +1,8 @@
+import {url} from "./config.ts"
+
 export async function getUser(xUserLogin: string) {
   try {
-    const response = await fetch("http://localhost:8000/user", {
+    const response = await fetch(`${url}/user`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

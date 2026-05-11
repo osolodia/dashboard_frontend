@@ -1,42 +1,202 @@
-# dashboard_frontend
+# Dashboard Frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+Клиентское приложение административной панели и дашборда: отображение аналитики по оплатам, настройка виджетов дашборда для пользователей и управление ролями. SPA на **Vue 3** (**Composition API**) с **Vue Router**, сборка — **Vite**, стилизация частично через **SCSS**. Графики строятся библиотекой **ECharts**.
 
-## Recommended IDE Setup
+Backend ожидается по HTTP (по умолчанию `http://localhost:8000` — см. `src/api/config.ts`).
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+---
 
-## Recommended Browser Setup
+## Требования
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **Node.js** `^20.19.0` или `>=22.12.0` (см. `package.json` → `engines`)
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Установка и запуск
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Сборка с проверкой типов:
 
 ```sh
 npm run build
 ```
+
+Просмотр production-сборки:
+
+```sh
+npm run preview
+```
+
+---
+
+## Структура проекта
+
+| Путь | Назначение |
+|------|------------|
+| `src/main.ts` | Точка входа, подключение Vue Router |
+| `src/App.vue` | Корневой layout, загрузка текущего пользователя при монтировании |
+| `src/router/index.ts` | Маршруты приложения |
+| `src/types/` | TypeScript-модели (интерфейсы доменных сущностей) |
+| `src/api/` | Функции обращения к REST API backend |
+| `src/composables/` | Переиспользуемая логика (состояние пользователя, список пользователей для ролей) |
+| `src/views/` | Страницы (маршруты) |
+| `src/components/` | UI-компоненты: layout, админка, дашборд, обёртки над графиками |
+| `src/assets/` | Статические ресурсы и стили (например, `Header.scss`) |
+
+Алиас `@` указывает на каталог `src` (настроено в `vite.config.ts`).
+
+---
+
+## Маршруты
+
+| Путь | Компонент | Описание |
+|------|-----------|----------|
+| `/` | `HomeView` | Главная: шапка, блок оплат, графики; ссылка в админку для роли `admin` |
+| `/admin` | `AdminView` | Панель администратора: список разделов настроек (доступ только `admin`) |
+| `/widgets` | `WidgetsView` | Настройка набора и порядка виджетов дашборда по пользователям |
+| `/roles` | `RoleView` | Массовое назначение ролей пользователям |
+
+---
+
+## Модели (TypeScript)
+
+Модели описаны интерфейсами в `src/types/`.
+
+### `DashboardBlock` (`DashboardBlock.ts`)
+
+Блок виджета дашборда, доступный для привязки к пользователю.
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `id` | `number` | Уникальный идентификатор блока |
+| `name` | `string` | Отображаемое имя |
+| `code` | `string` | Внутренний код блока |
+
+### `User` (`User.ts`)
+
+Пользователь системы и его привязка к роли и блокам дашборда.
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `id` | `number` | Идентификатор пользователя |
+| `login_ad` | `string` | Логин (например, из Active Directory) |
+| `fio_1c` | `string` | ФИО (как приходит из интеграции с 1С и т.п.) |
+| `role` | `{ id: number; name: string }` | Текущая роль пользователя |
+| `blocks` | опционально, массив | Порядок и набор виджетов. Элементами могут быть `DashboardBlock`, либо `string`/`number` (идентификатор или имя/`code`), что позволяет гибко десериализовать ответ API |
+
+Дополнительно экспортируется **`UserRoleUpdate`**: объект для пакетного обновления ролей — поля `login_ad` и `role` (`string`, в UI используются значения вроде `"admin"` / `"user"`).
+
+### `Payment` (`Payment.ts`)
+
+Элемент быстрого отчёта по оплатам для дашборда.
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `src` | `string` | Источник / категория (строковый идентификатор или подпись) |
+| `percent` | `number` | Доля в процентах |
+| `total_sum` | `number` | Сумма |
+
+---
+
+## Методы API (`src/api/`)
+
+Базовый URL задаётся константой **`url`** в `config.ts` (по умолчанию `http://localhost:8000`). Ниже — функции-обёртки над `fetch`.
+
+### `getUser(xUserLogin: string)` — `headerUser.ts`
+
+- **Запрос:** `GET ${url}/user`
+- **Заголовки:** `Content-Type: application/json`, **`x-user-login`**: логин текущего пользователя
+- **Назначение:** получить профиль пользователя (в т.ч. роль и данные для шапки)
+- **Возврат:** тело ответа как JSON (в composable тип не сужен до `User`)
+
+### `getPayment(xUserLogin: string)` — `payments.ts`
+
+- **Запрос:** `GET ${url}/payments/fast-report`
+- **Примечание:** параметр `xUserLogin` в сигнатуре есть, в текущей реализации заголовок с логином не передаётся — при необходимости его можно добавить по аналогии с `getUser`
+- **Возврат:** `Promise<Payment[]>` — массив записей оплат для виджета на главной
+
+### `getAllUsers(xUserLogin: string)` — `rolesSettings.ts`
+
+- **Запрос:** `GET ${url}/users`
+- **Заголовки:** `Content-Type: application/json`, **`x-user-login`**
+- **Назначение:** список всех пользователей для экрана управления ролями
+- **Возврат:** массив пользователей (JSON)
+
+### `updateUsersRoles(data: UserRoleUpdate[])` — `rolesSettings.ts`
+
+- **Запрос:** `POST ${url}/users_change_roles`
+- **Тело:** JSON-массив объектов `{ login_ad, role }`
+- **Назначение:** массово обновить роли после правок на странице `/roles`
+- **Возврат:** результат `response.json()` при успешном ответе
+
+---
+
+## Запросы вне общего модуля API
+
+Страница **`WidgetsView`** дополнительно обращается к backend напрямую:
+
+| Функция / действие | HTTP | Описание |
+|--------------------|------|----------|
+| `loadUsers()` | `GET http://localhost:8000/admin/users` | Загрузка пользователей с полями, включая `blocks[]` |
+| `loadBlocks()` | `GET /admin/blocks` | Справочник блоков (в коде указан относительный URL — при разработке убедитесь, что Vite proxy или совпадающий origin настроены) |
+| `persistSettings` | `PUT /admin/users/{userId}/blocks` | Тело: JSON-массив идентификаторов блоков в нужном порядке |
+
+Компонент **`WidgetsSettings`** принимает `persist` как опцию и может эмитить событие `save` для локальной обработки.
+
+---
+
+## Composables
+
+### `useHeaderUser.ts`
+
+| Экспорт | Описание |
+|---------|----------|
+| `user`, `loading`, `error` | Реактивное состояние текущего пользователя и ошибок загрузки |
+| `loadUser(xUserLogin)` | Однократная загрузка: не вызывает повторный запрос, если пользователь уже загружен или идёт загрузка |
+| `useUser()` | Возвращает `{ user, loading, error, loadUser }` для компонентов |
+
+В **`App.vue`** при старте вызывается `loadUser("admin")` — **заглушка для разработки**; в продукте логин нужно подставлять из SSO, cookie, `localStorage` и т.д.
+
+### `useRolesSettings.ts`
+
+| Экспорт | Описание |
+|---------|----------|
+| `users`, `loadingUsers`, `errorUsers` | Список пользователей и состояние загрузки для страницы ролей |
+| `loadUsers(xUserLogin)` | Загрузка через `getAllUsers`, с защитой от дублирующих запросов |
+| `useUsers()` | Возвращает перечисленное выше для компонентов |
+
+На **`RoleView`** при появлении `user.login_ad` вызывается `loadUsers` (через `watch`).
+
+---
+
+## Роли и доступ
+
+- Во многих местах проверка администратора: `user.role.name.toLowerCase() === "admin"`.
+- Не-администратору показывается компонент **`Error`** вместо содержимого админских экранов.
+- Компонент **`RolesSettings`** при сохранении формирует для каждого пользователя роль `"admin"` или `"user"` в зависимости от чекбоксов и вызывает `updateUsersRoles`.
+
+---
+
+## Скрипты npm
+
+| Скрипт | Действие |
+|--------|----------|
+| `npm run dev` | Dev-сервер Vite |
+| `npm run build` | Параллельно: проверка типов (`vue-tsc`) и production-сборка |
+| `npm run build-only` | Только сборка без отдельного шага type-check |
+| `npm run type-check` | `vue-tsc --build` |
+| `npm run preview` | Локальный просмотр собранного приложения |
+
+---
+
+## Связанные технологии
+
+- [Vue 3](https://vuejs.org/)
+- [Vue Router](https://router.vuejs.org/)
+- [Vite](https://vite.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [ECharts](https://echarts.apache.org/)
+
+Для корректной работы приложения необходимо, чтобы REST API соответствовал описанным выше путям и форматам JSON, либо скорректируйте `src/api/config.ts` и вызовы в `WidgetsView` под ваш backend.

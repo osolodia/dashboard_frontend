@@ -1,6 +1,8 @@
+import {url} from "./config.ts"
+
 export async function getAllUsers(xUserLogin: string) {
   try {
-    const response = await fetch("http://localhost:8000/users", {
+    const response = await fetch(`${url}/users`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -25,7 +27,7 @@ import type { UserRoleUpdate } from "../types/User";
 
 export const updateUsersRoles = async (data: UserRoleUpdate[]) => {
   try {
-    const response = await fetch("http://localhost:8000/users_change_roles", {
+    const response = await fetch(`${url}/users_change_roles`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
