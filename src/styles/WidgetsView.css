@@ -1,0 +1,35 @@
+.widgets-view {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Кнопка "Назад" */
+.widgets-view .settings-link {
+  display: inline-block;
+  margin: 16px 0 8px;
+  padding: 8px 20px;
+  background: #f1f5f9;
+  border-radius: 40px;
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.widgets-view .settings-link:hover {
+  background: #e2e8f0;
+  transform: translateX(-2px);
+}
+
+/* Загрузка и ошибка */
+.widgets-view .loading,
+.widgets-view .error {
+  padding: 40px;
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 24px;
+  margin: 20px 0;
+  color: #475569;
+}

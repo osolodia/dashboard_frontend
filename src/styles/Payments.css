@@ -1,0 +1,81 @@
+.dashboard-payment {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.payment-card {
+  flex: 1 1 220px;
+  max-width: 300px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.payment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.payment-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #024d4d;
+}
+
+.payment-procent-wrapper {
+  width: 100%;
+}
+
+.payment-procent {
+  font-weight: 700;
+  font-size: 16px;
+  color: #f27b19;
+  margin-bottom: 6px;
+}
+
+.payment-bar {
+  width: 100%;
+  height: 6px;
+  background-color: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.payment-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f27b19, #f2a54a);
+  border-radius: 3px 0 0 3px;
+  transition: width 0.5s ease;
+}
+
+.payment-price {
+  font-weight: 500;
+  font-size: 16px;
+  color: #024d4d;
+}
+
+@media (max-width: 768px) {
+  .dashboard-payment {
+    justify-content: center;
+    gap: 16px;
+  }
+  .payment-card {
+    flex: 1 1 45%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .payment-card {
+    flex: 1 1 100%;
+  }
+}

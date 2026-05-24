@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
 import { useUser, loadUser } from "@/composables/useHeaderUser";
-
+import './styles/global.css'
 const { user, loading, error } = useUser();
 
 onMounted(async () => {

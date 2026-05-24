@@ -14,7 +14,6 @@ const isAdmin = computed(() => {
   return user.value?.role?.name?.toLowerCase() === "admin";
 });
 
-// Загружаем данные, как только появился админ
 watch(
   user,
   (newUser) => {
@@ -25,7 +24,6 @@ watch(
   { immediate: true }
 );
 
-// Обёртка для persist, которую ожидает WidgetsSettings
 async function persistSettings(payload: { userId: number; blockIds: number[] }) {
   if (!user.value?.login_ad) return;
   await saveUserBlocks(user.value.login_ad, payload.userId, payload.blockIds);
@@ -33,21 +31,27 @@ async function persistSettings(payload: { userId: number; blockIds: number[] }) 
 </script>
 
 <template>
-  <div v-if="user">
-    <Header :title="title" :fullName="user.fio_1c" />
-    <router-link class="settings-link" to="/admin">Назад</router-link>
+  <div class="widgets-view">
+    <div v-if="user">
+      <Header :title="title" :fullName="user.fio_1c" />
+      <router-link class="settings-link" to="/admin">Назад</router-link>
 
-    <div v-if="isAdmin">
-      <div v-if="loading">Загрузка...</div>
-      <div v-else-if="error">Ошибка: {{ error }}</div>
-      <WidgetsSettings
-        v-else
-        :users="users"
-        :blocks="blocks"
-        :persist="persistSettings"
-      />
+      <div v-if="isAdmin">
+        <div v-if="loading" class="loading">Загрузка...</div>
+        <div v-else-if="error" class="error">Ошибка: {{ error }}</div>
+        <WidgetsSettings
+          v-else
+          :users="users"
+          :blocks="blocks"
+          :persist="persistSettings"
+        />
+      </div>
+      <div v-else><Error /></div>
     </div>
-    <div v-else><Error /></div>
+    <div v-else>Загрузка...</div>
   </div>
-  <div v-else>Загрузка...</div>
 </template>
+
+<style>
+@import '@/styles/WidgetsView.css';
+</style>

@@ -1,18 +1,18 @@
 <script setup lang="ts">
-  import { ref, computed, watch } from "vue";
+import { ref, computed, watch } from "vue";
 
-  import Header from "../components/layout/Header.vue"
-  import Error from "../components/layout/Error.vue"
-  import RolesSettings from "../components/admin/RolesSettings.vue"
+import Header from "../components/layout/Header.vue"
+import Error from "../components/layout/Error.vue"
+import RolesSettings from "../components/admin/RolesSettings.vue"
 
-  import { useUser } from "../composables/useHeaderUser";
+import { useUser } from "../composables/useHeaderUser";
 
-  const title = "Админка"
-  const { user } = useUser();
+const title = "Админка"
+const { user } = useUser();
 
-import { useUsers } from "../composables/useRolesSettings"; // импортируем
+import { useUsers } from "../composables/useRolesSettings";
 
-const { users, loadUsers, loadingUsers, errorUsers } = useUsers(); // используем composable
+const { users, loadUsers, loadingUsers, errorUsers } = useUsers();
 
 watch(user, (newUser) => {
   if (newUser?.login_ad) {
@@ -20,36 +20,38 @@ watch(user, (newUser) => {
   }
 }, { immediate: true });
 
-  
-// Флаг, который говорит, является ли пользователь админом
 const isAdmin = computed(() => {
   return user.value?.role?.name?.toLowerCase() === "admin";
 });
-
 </script>
 
 <template>
-  <div v-if="user">
-    <Header :title="title" :fullName="user.fio_1c"/>
+  <div class="role-view">
+    <div v-if="user">
+      <Header :title="title" :fullName="user.fio_1c"/>
 
-    <router-link class="settings-link" to="/admin">
-      Назад
-    </router-link>
+      <router-link class="settings-link" to="/admin">
+        Назад
+      </router-link>
 
-    <div v-if="isAdmin">
-      <RolesSettings 
-        :users="users" 
-        :reloadUsers="loadUsers"
-        :currentUserLogin="user?.login_ad"
-      />
+      <div v-if="isAdmin">
+        <RolesSettings 
+          :users="users" 
+          :reloadUsers="loadUsers"
+          :currentUserLogin="user?.login_ad"
+        />
+      </div>
+      <div v-else>
+        <Error />
+      </div>
     </div>
+
     <div v-else>
-      <Error />
+      Загрузка...
     </div>
-  </div>
-
-  <div v-else>
-    Загрузка...
   </div>
 </template>
 
+<style>
+@import '@/styles/RoleView.css';
+</style>

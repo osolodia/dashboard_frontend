@@ -1,0 +1,43 @@
+.home-view {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* Ссылка "админка" */
+.home-view .settings-link {
+  display: inline-block;
+  margin: 16px 0;
+  padding: 8px 20px;
+  background: #f1f5f9;
+  border-radius: 40px;
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.home-view .settings-link:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+/* Загрузка и ошибка */
+.home-view > div:first-of-type,
+.home-view > div:nth-of-type(2) {
+  padding: 40px;
+  text-align: center;
+  color: #475569;
+  background: #f8fafc;
+  border-radius: 24px;
+  margin-top: 20px;
+}
+
+/* Виджеты – сетка */
+.home-view > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 8px;
+}

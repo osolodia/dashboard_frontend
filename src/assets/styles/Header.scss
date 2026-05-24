@@ -2,41 +2,67 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  height: 56px;
-  padding: 0 24px;
-
+  padding: 12px 24px;
   background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #eef2ff;
+  gap: 16px;
+  flex-wrap: wrap;
 
-  position: relative; /* ВАЖНО */
+  .left,
+  .right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .left {
+    justify-content: flex-start;
+  }
+
+  .right {
+    justify-content: flex-end;
+  }
+
+  .logo {
+    height: 40px;
+    width: auto;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  .title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #0f172a;
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+
+  .user-name {
+    font-size: 0.9rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 6px 12px;
+    border-radius: 40px;
+  }
 }
 
+@media (max-width: 640px) {
+  .page-header {
+    flex-direction: column;
+    text-align: center;
 
-/* Левая часть */
-.logo {
-  height: 28px;
-  opacity: 0.85;
-}
+    .left,
+    .right {
+      justify-content: center;
+    }
 
-/* Заголовок */
-.title {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-
-  margin: 0;
-  font-size: 18px;
-  font-weight: 500;
-  color: #111827;
-}
-
-/* Правая часть */
-.right {
-  font-size: 14px;
-  color: #6b7280;
-}
-
-.user-name {
-  font-weight: 500;
+    .title {
+      order: 1;
+    }
+  }
 }

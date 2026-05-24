@@ -1,0 +1,66 @@
+.user-checkbox-list {
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 20px 24px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.user-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #edf2f7;
+  transition: background 0.2s;
+}
+
+.user-item:last-child {
+  border-bottom: none;
+}
+
+.user-item label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.user-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+  margin: 0;
+}
+
+.user-item button {
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.user-checkbox-list button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px;
+  background: #3b82f6;
+  border: none;
+  border-radius: 40px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-checkbox-list button:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.2);
+}
+
+.user-checkbox-list button:active {
+  transform: translateY(1px);
+}

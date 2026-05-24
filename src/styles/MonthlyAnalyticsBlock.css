@@ -1,0 +1,15 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.chart {
+  height: 300px;
+}

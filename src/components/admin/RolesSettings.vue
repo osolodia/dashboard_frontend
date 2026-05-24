@@ -1,6 +1,5 @@
 <script setup lang="ts">
-
-import { ref,  watch } from "vue";
+import { ref, watch } from "vue";
 import type { User } from '../../types/User'
 import { updateUsersRoles } from "../../api/rolesSettings";
 
@@ -12,7 +11,6 @@ const props = defineProps<{
 
 const selectedUsers = ref<string[]>([]);
 
-// обработчик кнопки
 const saveRoles = async () => {
   const usersToUpdate = props.users.map(user => ({
     login_ad: user.login_ad,
@@ -30,10 +28,8 @@ const saveRoles = async () => {
     console.error("Ошибка при обновлении ролей:", error);
     alert("Ошибка при сохранении ролей");
   }
-  // window.location.reload();
 };
 
-// функция переключения роли при клике на чекбокс
 const toggleRole = (user: User) => {
   if (user.role.name === "admin") {
     user.role.name = "user";
@@ -50,7 +46,6 @@ watch(
   () => props.users,
   (newUsers) => {
     if (!newUsers?.length) return;
-
     selectedUsers.value = newUsers
       .filter(user => user.role.name === "admin")
       .map(user => user.login_ad);
@@ -72,10 +67,10 @@ watch(
         {{ user.fio_1c }} ({{ user.login_ad }}) - {{ user.role.name }}
       </label>
     </div>
-
-    <!-- кнопка -->
-    <button @click="saveRoles">
-      Сохранить
-    </button>
+    <button @click="saveRoles">Сохранить</button>
   </div>
 </template>
+
+<style>
+@import '@/styles/RolesSettings.css';
+</style>

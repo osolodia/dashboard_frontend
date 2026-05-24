@@ -22,20 +22,17 @@ const isAdmin = computed(() => {
   return user.value?.role?.name?.toLowerCase() === "admin";
 });
 
-// Маппинг code -> компонент
-const componentMap: Record<string, any> = {
+const componentMap: Record<string, Component> = {
   payments: Payments,
   payment_level: PaymentLevelBlock,
   monthly_analytics: MonthlyAnalyticsBlock,
 };
 
-// Функция возвращает пропсы для конкретного блока
 function getBlockProps(block: DashboardBlock) {
   switch (block.code) {
     case "payments":
       return { payments: paymentData.value };
     case "payment_level":
-      // если у PaymentLevelBlock есть пропсы, добавьте сюда
       return {};
     case "monthly_analytics":
       return {
@@ -56,7 +53,6 @@ function getBlockProps(block: DashboardBlock) {
   }
 }
 
-// Загрузка платежей только если есть блок "payments"
 async function loadPaymentsIfNeeded() {
   const hasPaymentsBlock = allowedBlocks.value.some((block) => block.code === "payments");
   if (hasPaymentsBlock && user.value?.login_ad) {
@@ -68,7 +64,6 @@ async function loadPaymentsIfNeeded() {
   }
 }
 
-// Загрузка блоков пользователя
 async function loadBlocks(login: string) {
   if (!login) return;
   loadingBlocks.value = true;
@@ -85,7 +80,6 @@ async function loadBlocks(login: string) {
   }
 }
 
-// Следим за появлением пользователя
 watch(
   user,
   (newUser) => {
@@ -98,21 +92,25 @@ watch(
 </script>
 
 <template>
-  <Header :title="title" :fullName="user?.fio_1c" />
+  <div class="home-view">
+    <Header :title="title" :fullName="user?.fio_1c" />
 
-  <router-link v-if="isAdmin" class="settings-link" to="/admin">админка</router-link>
+    <router-link v-if="isAdmin" class="settings-link" to="/admin">админка</router-link>
 
-  <div v-if="loadingBlocks">Загрузка виджетов...</div>
-  <div v-else-if="blocksError">Ошибка: {{ blocksError }}</div>
-  <div v-else>
-    <template v-for="block in allowedBlocks" :key="block.id">
-      <component
-        :is="componentMap[block.code]"
-        v-if="componentMap[block.code]"
-        v-bind="getBlockProps(block)"
-      />
-    </template>
+    <div v-if="loadingBlocks">Загрузка виджетов...</div>
+    <div v-else-if="blocksError">Ошибка: {{ blocksError }}</div>
+    <div v-else>
+      <template v-for="block in allowedBlocks" :key="block.id">
+        <component
+          :is="componentMap[block.code]"
+          v-if="componentMap[block.code]"
+          v-bind="getBlockProps(block)"
+        />
+      </template>
+    </div>
   </div>
 </template>
 
-<style scoped></style>
+<style>
+@import '@/styles/HomeView.css';
+</style>

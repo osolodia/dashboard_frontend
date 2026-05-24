@@ -1,6 +1,5 @@
 <template>
   <div class="block">
-    <!-- Первый график -->
     <BarLineChart
       :title="'Месячная динамика'"
       :months="months"
@@ -10,7 +9,6 @@
       class="chart"
     />
 
-    <!-- Второй график -->
     <BarLineChart
       :title="'Годовая динамика'"
       :months="months"
@@ -42,20 +40,6 @@ const props = defineProps<{
 }>()
 </script>
 
-<style scoped>
-.block {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.title {
-  font-size: 20px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.chart {
-  height: 300px;
-}
+<style>
+@import '@/styles/MonthlyAnalyticsBlock.css';
 </style>

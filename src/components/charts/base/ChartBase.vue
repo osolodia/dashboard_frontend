@@ -42,9 +42,6 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<style scoped>
-.chart {
-  width: 100%;
-  height: 100%;
-}
+<style>
+@import '@/styles/ChartBase.css';
 </style>
