@@ -7,7 +7,7 @@ import Error from "../components/layout/Error.vue"
 
 import { useUser } from "../composables/useHeaderUser";
 
-const title = "Админка"
+const title = "Панель администратора"
 const { user } = useUser();
 
 const isAdmin = computed(() => {

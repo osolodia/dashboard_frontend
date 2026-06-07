@@ -95,7 +95,7 @@ watch(
   <div class="home-view">
     <Header :title="title" :fullName="user?.fio_1c" />
 
-    <router-link v-if="isAdmin" class="settings-link" to="/admin">админка</router-link>
+    <router-link v-if="isAdmin" class="settings-link" to="/admin">Настройки дашборда</router-link>
 
     <div v-if="loadingBlocks">Загрузка виджетов...</div>
     <div v-else-if="blocksError">Ошибка: {{ blocksError }}</div>

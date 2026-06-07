@@ -6,7 +6,7 @@ import WidgetsSettings from "@/components/admin/WidgetsSettings.vue";
 import { useUser } from "../composables/useHeaderUser";
 import { useWidgetsSettings } from "../composables/useWidgetsSettings";
 
-const title = "Админка";
+const title = "Панель администратора";
 const { user } = useUser();
 const { users, blocks, loading, error, loadData, saveUserBlocks } = useWidgetsSettings();
 

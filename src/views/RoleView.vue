@@ -7,7 +7,7 @@ import RolesSettings from "../components/admin/RolesSettings.vue"
 
 import { useUser } from "../composables/useHeaderUser";
 
-const title = "Админка"
+const title = "Панель администратора"
 const { user } = useUser();
 
 import { useUsers } from "../composables/useRolesSettings";
