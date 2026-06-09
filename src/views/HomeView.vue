@@ -84,6 +84,8 @@ watch(
   user,
   (newUser) => {
     if (newUser?.login_ad) {
+  console.log('HomeView user:', newUser);
+  console.log('isAdmin:', isAdmin.value);
       loadBlocks(newUser.login_ad);
     }
   },
